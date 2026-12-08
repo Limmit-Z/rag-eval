@@ -19,6 +19,13 @@
 
 > 架构图见仓库根目录 `architecture.png`。
 
+## 技术看点
+
+- **评测驱动选型**：用黄金摘录 2/1/0 覆盖打分衡量"分块有没有把一段答案切碎"，比单看召回率更接近"能不能答对"。
+- **全矩阵对比**：固定 / 语义 / 递归三种分块 × 纯向量 / 混合 / 纯 BM25 三组权重，一次跑出可回归基线。
+- **混合检索**：字符 bi-gram（可选 jieba）向量 + BM25 双路加权融合，代码块作不可拆原子。
+- **确定性可复现**：mock 嵌入是可复现哈希，CI 里跑分稳定，clone 即出报告。
+
 ## 数据来源与许可
 
 语料来自 Vue 官方中文文档 [vuejs-translations/docs-zh-cn](https://github.com/vuejs-translations/docs-zh-cn)，以 CC BY 4.0 许可提供；署名：Yuxi (Evan) You and Vue documentation contributors。项目代码使用 MIT 许可；数据保留其原有许可，评测题由数据提供方人工撰写。数据与语料已随仓库提供：`data/`（评测题与文档元信息）、`corpus/docs-zh-cn/src/`（语料原文）与 `corpus/docs-zh-cn/LICENSE`（CC BY 4.0 许可文本）。运行时只读取这些输入，不写入。
